@@ -1,0 +1,8 @@
+data/
+.trial/
+.cache/
+.venv/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+paywall-agent.toml

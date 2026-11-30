@@ -1,0 +1,26 @@
+[project]
+name = "paywall-agent"
+version = "0.1.0"
+description = "Signed source packages from a newsroom’s own WordPress archive over A2A"
+readme = "README.md"
+license = "LicenseRef-PolyForm-Shield-1.0.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.12"
+dependencies = ["cryptography>=43", "openai>=1.60"]
+
+[project.optional-dependencies]
+verify = ["pypdf>=5"]
+dev = ["pytest>=8"]
+
+[project.scripts]
+paywall-agent = "paywall_agent.cli:main"
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,38 @@
+[outlet]
+name = "Example Valley News"
+site_url = "https://news.example.org"
+agent_url = "https://agent.news.example.org"   # public address of this service
+description = "Local news for Example Valley since 2012."
+coverage = "Example Valley, its city council, schools and businesses"
+example_question = "What has Example Valley News reported about the school budget?"
+usage_terms = "You may quote these sentences with attribution and a link to the story."
+
+[access]
+mode = "subscribers"          # use "open" if your newsroom does not have a paywall
+rate_overall_hour = 300
+rate_per_caller_hour = 30     # subscribers mode only
+
+[corrections]
+correction_labels = ["Correction:", "Corrections:"]
+editor_note_labels = ["Editor's note:", "Editor’s note:", "Editor's Note:", "Editor’s Note:", "Editors’ note:"]
+
+[wordpress]
+api_base = "https://news.example.org/wp-json"
+post_types = ["posts"]
+incremental_minutes = 15      # 0 turns incremental pulls off
+full_rebuild_hours = 24       # 0 turns the in-service full rebuild off
+request_delay_seconds = 0.5
+strip_classes = ["wp-block-newspack-blocks-homepage-articles", "wp-block-latest-posts", "wp-block-rss", "jp-relatedposts", "sharedaddy", "wp-block-jetpack-related-posts"]
+
+[model]
+name = "gpt-6-sol"
+reasoning = "low"             # use "" for a model without a reasoning option
+search_hints = []             # optional lines for the search planner, such as local name variants
+
+[copies]
+fingerprint = true            # false when the web archive refuses downloads from the host's network
+
+[server]
+data_dir = "data"
+port = 8080
+log_format = "text"           # text or json

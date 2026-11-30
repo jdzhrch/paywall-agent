@@ -1,0 +1,10 @@
+.git/
+.venv/
+.cache/
+.trial/
+data/
+paywall-agent.toml
+tests/
+__pycache__/
+*.egg-info/
+.pytest_cache/

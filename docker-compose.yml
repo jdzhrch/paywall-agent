@@ -1,0 +1,18 @@
+services:
+  agent:
+    build: .
+    command: ["serve"]
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      - OPENAI_API_KEY
+      - WP_USER
+      - WP_APP_PASSWORD
+      - PAYWALL_AGENT_SIGNING_KEY
+    volumes:
+      - ./paywall-agent.toml:/app/paywall-agent.toml:ro
+      - agent_data:/app/data
+
+volumes:
+  agent_data:
